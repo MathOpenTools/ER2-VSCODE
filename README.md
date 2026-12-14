@@ -1,5 +1,9 @@
 # ER2 for VS Code
 
+<p align="center">
+  <img src="images/logo.png" alt="ER2 for VS Code logo" width="200">
+</p>
+
 [![CI](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml/badge.svg)](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.80-blue)](https://code.visualstudio.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
