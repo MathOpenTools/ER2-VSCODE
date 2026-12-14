@@ -8,7 +8,7 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
-- Logo at the top of the README (`images/logo.png`, 400 × 400); the
+- Logo at the top of the README (`assets/img/logo.png`, 400 × 400); the
   extension icon stays the ER2 tile.
 
 ## [0.1.0] — 2026-12-09

@@ -1,7 +1,7 @@
 # ER2 for VS Code
 
 <p align="center">
-  <img src="images/logo.png" alt="ER2 for VS Code logo" width="200">
+  <img src="assets/img/logo.png" alt="ER2 for VS Code logo" width="320">
 </p>
 
 [![CI](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml/badge.svg)](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml)
