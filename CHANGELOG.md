@@ -20,6 +20,10 @@ All notable changes are recorded here. The format follows
 
 ### Security
 
+- The grammar tests run with `tools/grammar-test.mjs`, a small runner on
+  `vscode-textmate` in the same test format, instead of
+  vscode-tmgrammar-test, which needed glob 7 (GHSA-c6wh-w8c3-cv3g) and has
+  no newer release. Same results on `tests/` and on ER2's programs.
 - Development tools: `@vscode/vsce` uses `minimatch` 11.0.8 or later
   (`overrides` in `package.json`), which fixes two moderate advisories.
   Nothing changes in the extension.

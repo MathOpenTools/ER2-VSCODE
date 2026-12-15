@@ -2,7 +2,7 @@
 """Write grammar tests from ER2's own programs.
 
 For each ``.er2`` program given, write a copy with assertion lines for
-vscode-tmgrammar-test after every line that uses ER2's syntax: ``^``
+tools/grammar-test.mjs after every line that uses ER2's syntax: ``^``
 (power), ``^^`` and ``^^=`` (XOR), ``sym`` and raw literals (``5r``).
 Python's tokenizer finds them, as ER2's preparser does, so the test
 checks the grammar against what ER2 programs really contain.  The

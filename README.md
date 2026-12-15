@@ -61,7 +61,9 @@ make build    # the .vsix, in dist/
 make test-er2 ER2=../ER2   # the grammar on every .er2 program of an ER2 checkout
 ```
 
-The tests use [vscode-tmgrammar-test](https://github.com/PanAeon/vscode-tmgrammar-test):
+The tests run with `tools/grammar-test.mjs`, on
+[vscode-textmate](https://github.com/microsoft/vscode-textmate), the tokenizer of VS Code, in the
+format of [vscode-tmgrammar-test](https://github.com/PanAeon/vscode-tmgrammar-test):
 each assertion line in `tests/syntax.er2` names the scope expected under the `^` marks above it.
 `make test-er2` writes those lines itself (`tools/er2_syntax_tests.py`): Python's tokenizer finds
 every `^`, `^^`, `sym` and raw literal of ER2's programs, as ER2's preparser does.

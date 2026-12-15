@@ -15,14 +15,17 @@ SETUP_CMD := npm ci && $(MAKE) --no-print-directory vendor
 # a global install: the same version here and in CI. Recursive "=" so
 # JSON_FILES, set by the Makefile after this file, is used when it runs.
 PRETTIER = npx --no-install prettier --print-width 79
-FORMAT_CMD = $(if $(JSON_FILES),$(PRETTIER) --write $(JSON_FILES))
+FORMAT_CMD = $(PRETTIER) --write $(JSON_FILES) $(MJS_FILES)
+MJS_FILES = $(wildcard tools/*.mjs tests/*.mjs)
 LINT_CMD = for f in $(JSON_FILES); do \
            python3 -c "import json, sys; json.load(open(sys.argv[1]))" \
            "$$f"; done && \
-           $(if $(JSON_FILES),$(PRETTIER) --check $(JSON_FILES))
+           $(PRETTIER) --check $(JSON_FILES) $(MJS_FILES)
+# Grammar tests with tools/grammar-test.mjs (vscode-textmate), and the
+# tests of that runner.
 TEST_CMD := $(MAKE) --no-print-directory vendor && \
-            npx --no-install vscode-tmgrammar-test \
-            -g $(PYTHON_GRAMMAR) 'tests/*.er2'
+            node tools/grammar-test.mjs -g $(PYTHON_GRAMMAR) tests/*.er2 && \
+            node --test 'tests/*.test.mjs'
 
 .PHONY: vendor
 vendor: ## Download Python's grammar for the tests (pinned, sha256)
@@ -43,5 +46,4 @@ test-er2: vendor ## Test the grammar on ER2's programs (ER2=path to ER2)
 	@python3 tools/er2_syntax_tests.py $(ER2_TESTS) \
 	  $$(find "$(ER2)/examples" "$(ER2)/tests/examples" -name '*.er2' \
 	     | sort)
-	@npx --no-install vscode-tmgrammar-test -g $(PYTHON_GRAMMAR) \
-	  '$(ER2_TESTS)/*.er2'
+	@node tools/grammar-test.mjs -g $(PYTHON_GRAMMAR) $(ER2_TESTS)/*.er2
