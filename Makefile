@@ -16,6 +16,8 @@ SHELL := bash
 # computer (LINT_REPO := …); without it they do not apply. In project.mk:
 # LINT_COMMON_CMD := (empty) to skip them, LINT_STRICT := 0 to report
 # without failing.
+# The same file may set AUDIT_CMD: a repository audit that `make lint`
+# runs last and that only warns.
 -include $(HOME)/.config/lint-repo.mk
 LINT_STRICT ?= 1
 export LINT_STRICT
@@ -132,6 +134,7 @@ format: ## Format the code
 lint: ## Static checks (language + common); changes nothing
 	$(call step,lint,LINT_CMD)
 	$(call step,lint-common,LINT_COMMON_CMD)
+	$(call step,audit,AUDIT_CMD)
 
 test: ## Run the tests
 	$(call step,test,TEST_CMD)
