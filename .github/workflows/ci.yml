@@ -31,7 +31,7 @@ jobs:
       # that a change of ER2's syntax or examples is seen here first
       - uses: actions/checkout@v5
         with:
-          repository: oeistools/ER2
+          repository: MathOpenTools/ER2
           path: er2
       - run: make test-er2 ER2=er2
       - run: make build

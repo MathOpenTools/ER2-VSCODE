@@ -11,6 +11,13 @@ All notable changes are recorded here. The format follows
 - Logo at the top of the README (`assets/img/logo.png`, 400 × 400); the
   extension icon stays the ER2 tile.
 
+### Changed
+
+- The GitHub organization is now MathOpenTools (was oeistools): links, install
+  commands and the documentation site (`mathopentools.github.io`) use the new
+  name. Old GitHub links redirect; old documentation links do not. The
+  Marketplace publisher stays `oeistools`.
+
 ## [0.1.0] — 2026-12-09
 
 First release, as a `.vsix` attached to the GitHub release (it is not on

@@ -4,17 +4,17 @@
   <img src="assets/img/logo.png" alt="ER2 for VS Code logo" width="320">
 </p>
 
-[![CI](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml/badge.svg)](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml)
+[![CI](https://github.com/MathOpenTools/ER2-VSCODE/actions/workflows/ci.yml/badge.svg)](https://github.com/MathOpenTools/ER2-VSCODE/actions/workflows/ci.yml)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.80-blue)](https://code.visualstudio.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-<a href="https://oeistools.github.io/ER2/"><img src="https://raw.githubusercontent.com/oeistools/ER2/main/assets/er2-badge.png" alt="ER2 — mathematical Python" height="20"></a>
+<a href="https://mathopentools.github.io/ER2/"><img src="https://raw.githubusercontent.com/MathOpenTools/ER2/main/assets/er2-badge.png" alt="ER2 — mathematical Python" height="20"></a>
 
-Syntax highlighting for [ER2](https://github.com/oeistools/ER2), mathematical Python, in
+Syntax highlighting for [ER2](https://github.com/MathOpenTools/ER2), mathematical Python, in
 `.er2` files.
 
 ER2 is a superset of Python, and so is this grammar: an `.er2` file is highlighted with VS Code's
 own Python grammar, plus the additions of ER2's language (its
-[specification](https://github.com/oeistools/ER2/blob/main/docs/LANGUAGE.md), section 3) and the
+[specification](https://github.com/MathOpenTools/ER2/blob/main/docs/LANGUAGE.md), section 3) and the
 constants of its prelude:
 
 | ER2 | Highlighted as |
@@ -33,7 +33,7 @@ It is the same set of rules as `examples/er2.xml`, the highlighting ER2 uses in 
 ## Install
 
 The extension is not on any extension store. Download `er2-vscode-<version>.vsix` from a
-[release](https://github.com/oeistools/ER2-VSCODE/releases) and run:
+[release](https://github.com/MathOpenTools/ER2-VSCODE/releases) and run:
 
 ```sh
 code --install-extension er2-vscode-0.1.0.vsix
