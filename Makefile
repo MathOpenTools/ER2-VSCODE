@@ -1,4 +1,6 @@
-# (c) ER2-VSCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
+# Copyright (c) 2026 MathOpenTools
 # Managed by the project template - do not edit. Project settings and
 # extra targets go in project.mk; update with `copier update --trust`.
 

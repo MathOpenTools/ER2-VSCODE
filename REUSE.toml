@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
+# Copyright (c) 2026 MathOpenTools
+# REUSE 3.3: licence of the files that cannot carry a header.
+version = 1
+
+[[annotations]]
+path = [
+    "**.md",
+    "**.json",
+    ".nvmrc",
+    "assets/**",
+    "images/**",
+    "tests/syntax.er2",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "2026 Enrique Pérez Herrero",
+    "2026 MathOpenTools",
+]
+SPDX-License-Identifier = "MIT"

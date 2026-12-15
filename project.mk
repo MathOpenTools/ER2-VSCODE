@@ -1,4 +1,6 @@
-# (c) ER2-VSCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
+# Copyright (c) 2026 MathOpenTools
 # Project-specific make settings and targets (the repo owns this file).
 # The Makefile (managed by the template) includes it first, so any
 # *_CMD set here replaces the default for KIND=vscode; set it empty
@@ -20,7 +22,8 @@ MJS_FILES = $(wildcard tools/*.mjs tests/*.mjs)
 LINT_CMD = for f in $(JSON_FILES); do \
            python3 -c "import json, sys; json.load(open(sys.argv[1]))" \
            "$$f"; done && \
-           $(PRETTIER) --check $(JSON_FILES) $(MJS_FILES)
+           $(PRETTIER) --check $(JSON_FILES) $(MJS_FILES) && \
+           uvx reuse lint -q
 # Grammar tests with tools/grammar-test.mjs (vscode-textmate), and the
 # tests of that runner.
 TEST_CMD := $(MAKE) --no-print-directory vendor && \

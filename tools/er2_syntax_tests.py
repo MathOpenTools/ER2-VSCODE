@@ -1,4 +1,6 @@
-# (c) ER2-VSCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
+# Copyright (c) 2026 MathOpenTools
 """Write grammar tests from ER2's own programs.
 
 For each ``.er2`` program given, write a copy with assertion lines for

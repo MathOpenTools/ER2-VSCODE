@@ -1,4 +1,6 @@
-// (c) ER2-VSCODE 2026
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Enrique Pérez Herrero
+// Copyright (c) 2026 MathOpenTools
 // Tests of tools/grammar-test.mjs, the grammar test runner.
 import assert from "node:assert/strict";
 import test from "node:test";

@@ -1,4 +1,6 @@
-# (c) ER2-VSCODE 2026
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Enrique Pérez Herrero
+# Copyright (c) 2026 MathOpenTools
 name: CI
 
 on:
@@ -19,6 +21,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # uv runs reuse lint (REUSE 3.3) in make lint
+      - uses: astral-sh/setup-uv@v10.2.0
       # Python's grammar is pinned to a VS Code commit: download it once,
       # not on every run (raw.githubusercontent.com may answer 429)
       - uses: actions/cache@v6

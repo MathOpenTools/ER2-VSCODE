@@ -13,6 +13,9 @@ All notable changes are recorded here. The format follows
 
 ### Changed
 
+- REUSE 3.3: SPDX headers (MIT, Enrique Pérez Herrero and MathOpenTools)
+  in every file that takes comments, `REUSE.toml` for the rest and the
+  licence text in `LICENSES/`; `make lint` and CI run `reuse lint`.
 - The GitHub organization is now MathOpenTools (was oeistools): links, install
   commands and the documentation site (`mathopentools.github.io`) use the new
   name. Old GitHub links redirect; old documentation links do not. The
