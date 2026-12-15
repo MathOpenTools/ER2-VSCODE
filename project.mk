@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Enrique Pérez Herrero
-# Copyright (c) 2026 MathOpenTools
+# Organization: MathOpenTools
 # Project-specific make settings and targets (the repo owns this file).
 # The Makefile (managed by the template) includes it first, so any
 # *_CMD set here replaces the default for KIND=vscode; set it empty

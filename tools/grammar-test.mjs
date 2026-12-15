@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Enrique Pérez Herrero
-// Copyright (c) 2026 MathOpenTools
+// Organization: MathOpenTools
 // Grammar tests: run the scope assertions of test files on the grammars of
 // package.json (and extra ones given with -g), with vscode-textmate.
 //
