@@ -18,6 +18,13 @@ All notable changes are recorded here. The format follows
   name. Old GitHub links redirect; old documentation links do not. The
   Marketplace publisher stays `oeistools`.
 
+### Security
+
+- Development tools: `@vscode/vsce` uses `minimatch` 11.0.8 or later
+  (`overrides` in `package.json`), which fixes two moderate advisories.
+  Nothing changes in the extension.
+
+
 ## [0.1.0] — 2026-12-09
 
 First release, as a `.vsix` attached to the GitHub release (it is not on
