@@ -10,7 +10,7 @@
 <a href="https://mathopentools.github.io/ER2/"><img src="https://raw.githubusercontent.com/MathOpenTools/ER2/main/assets/er2-badge.png" alt="ER2 — mathematical Python" height="20"></a>
 
 Syntax highlighting for [ER2](https://github.com/MathOpenTools/ER2), mathematical Python, in
-`.er2` files.
+`.er2` files and in the ER2 chunks of Quarto documents, with a button to insert them.
 
 ER2 is a superset of Python, and so is this grammar: an `.er2` file is highlighted with VS Code's
 own Python grammar, plus the additions of ER2's language (its
@@ -29,6 +29,19 @@ Inside strings and comments nothing changes, as in ER2's preparser: `"a^b"` is j
 rules are injected into Python's grammar, so they apply inside brackets and function bodies too.
 
 It is the same set of rules as `examples/er2.xml`, the highlighting ER2 uses in Quarto documents.
+
+## ER2 chunks in Quarto
+
+In Quarto (`.qmd`) and Markdown files, the code of an ER2 chunk is highlighted with the same
+rules: a fenced block whose language is `er2`, as ```` ```{er2} ````, ```` ```{er2 label="x"} ````
+or ```` ```er2 ````. Other chunks, and the text around them, are not touched. In `.qmd` files it
+needs the [Quarto extension](https://marketplace.visualstudio.com/items?itemName=quarto.quarto),
+which Positron includes.
+
+To insert a chunk in a `.qmd` file, press the ER2 button (the `^2` tile) in the editor title bar,
+or Ctrl+Alt+Shift+I (Cmd+Alt+Shift+I on macOS), or run *ER2: Insert ER2 Chunk* from the command
+palette. It writes ```` ```{er2} ```` and its closing fence on the current line, or below it if
+the line is not empty, and leaves the cursor inside.
 
 ## Install
 

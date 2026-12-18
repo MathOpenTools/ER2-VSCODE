@@ -1,0 +1,40 @@
+{
+  "$comment": "ER2 code chunks in Quarto and Markdown: a fenced block whose language is er2 (```{er2}, ```{er2 label}, ```er2) is highlighted with source.er2, as Quarto's own grammar does for its languages. An injection with L: so it runs before Quarto's generic fenced block.",
+  "scopeName": "er2.chunk",
+  "injectionSelector": "L:text.html.quarto -markup.fenced_code -comment, L:text.html.markdown -markup.fenced_code -comment",
+  "patterns": [
+    {
+      "begin": "(^|\\G)(\\s*)(`{3,}|~{3,})\\s*(\\{)?\\s*(er2)(?=[\\s,}]|$)([^`~]*)$",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "name": "markup.fenced_code.block.markdown",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "6": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.er2 source.er2",
+          "patterns": [
+            {
+              "include": "source.er2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

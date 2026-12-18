@@ -8,6 +8,14 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
+- ER2 chunks in Quarto and Markdown: the code of a fenced block whose
+  language is `er2` (```` ```{er2} ````, ```` ```er2 ````) is highlighted as
+  ER2 (`syntaxes/er2.chunk.tmLanguage.json`, injected into Quarto's and
+  Markdown's grammars), with tests on Quarto's grammar at a pinned commit
+  (`tests/chunk.qmd`).
+- *ER2: Insert ER2 Chunk*: a button with the ER2 tile in the editor title
+  bar of `.qmd` files, Ctrl+Alt+Shift+I and the command palette insert an
+  `{er2}` chunk (`extension.js`, the first code of the extension).
 - Logo at the top of the README (`assets/img/logo.png`, 400 × 400); the
   extension icon stays the ER2 tile.
 

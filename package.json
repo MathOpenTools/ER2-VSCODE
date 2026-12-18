@@ -1,7 +1,7 @@
 {
   "name": "er2-vscode",
   "displayName": "ER2",
-  "description": "Syntax highlighting for ER2, mathematical Python: .er2 files.",
+  "description": "Syntax highlighting for ER2, mathematical Python: .er2 files and {er2} chunks in Quarto, with a button to insert them.",
   "version": "0.1.0",
   "publisher": "oeistools",
   "license": "MIT",
@@ -11,6 +11,7 @@
   },
   "homepage": "https://mathopentools.github.io/ER2/",
   "icon": "images/icon.png",
+  "main": "./extension.js",
   "engines": {
     "vscode": "^1.80.0",
     "node": ">=24"
@@ -49,8 +50,52 @@
         "scopeName": "er2.injection",
         "path": "./syntaxes/er2.injection.tmLanguage.json",
         "injectTo": [
-          "source.er2"
+          "source.er2",
+          "text.html.quarto",
+          "text.html.markdown"
         ]
+      },
+      {
+        "scopeName": "er2.chunk",
+        "path": "./syntaxes/er2.chunk.tmLanguage.json",
+        "injectTo": [
+          "text.html.quarto",
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.er2": "er2"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "er2.insertChunk",
+        "title": "Insert ER2 Chunk",
+        "category": "ER2",
+        "icon": "./images/chunk.svg"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "er2.insertChunk",
+          "when": "editorLangId == quarto",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "er2.insertChunk",
+          "when": "editorLangId == quarto || editorLangId == markdown"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "er2.insertChunk",
+        "key": "ctrl+alt+shift+i",
+        "mac": "cmd+alt+shift+i",
+        "when": "editorTextFocus && editorLangId == quarto"
       }
     ]
   },

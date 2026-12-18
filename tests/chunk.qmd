@@ -1,0 +1,38 @@
+<!-- SYNTAX TEST "text.html.quarto" "er2 chunks in Quarto documents"
+Some text with x^2 that is not code.
+<!--          ^ - keyword.operator.arithmetic.power.er2
+
+```{er2}
+<!-- <--- punctuation.definition.markdown
+<!--^^^ fenced_code.block.language.markdown
+f = x^2 + 5r
+<!-- ^ meta.embedded.block.er2 keyword.operator.arithmetic.power.er2
+<!--      ^^ constant.numeric.raw.er2
+sym x, y
+<!-- <--- keyword.other.sym.er2
+```
+<!-- <--- punctuation.definition.markdown
+
+After the chunk, x^2 is text again.
+<!--               ^ - keyword.operator.arithmetic.power.er2
+
+```{er2 label="fig-u"}
+<!--^^^ fenced_code.block.language.markdown
+y = 2^10
+<!-- ^ keyword.operator.arithmetic.power.er2
+```
+
+```er2
+z = pi^2
+<!--^^ constant.language.er2
+```
+
+```{python}
+w = 2^3
+<!-- ^ - keyword.operator.arithmetic.power.er2
+```
+
+```{er2x}
+v = 2^3
+<!-- ^ - keyword.operator.arithmetic.power.er2
+```

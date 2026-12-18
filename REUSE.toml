@@ -12,6 +12,7 @@ path = [
     "assets/**",
     "images/**",
     "tests/syntax.er2",
+    "tests/chunk.qmd",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [
