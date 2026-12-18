@@ -63,9 +63,28 @@ The grammar follows ER2's syntax, which has not changed since ER2 0.7 (the stabl
 section 3 of the specification). CI checks it on every `.er2` program of ER2's `main` branch,
 the release being prepared included (0.10), besides its own tests.
 
+Tested in VS Code 1.148 and Positron 2026.06 (the extension declares VS Code
+1.80 or later).
+
+### What the highlighting cannot know
+
+The grammar is TextMate: it colours the text as written, line by line, and
+does not know what a name means at that point. So:
+
+- `oo`, `I`, `pi` and `E` are coloured as constants also where the program
+  uses them as names: `pi = 3`, or `f(E=1)`. Not after a dot (`pari.pi`)
+  and not inside longer names (`Euler`).
+- `sym` is the keyword only at the start of a statement (line start, after
+  `:` or `;`) and followed by names; `sym(x)`, `sym = 3` and `(sym)` are
+  ordinary names.
+- A raw literal (`5r`, `0x1Fr`) is an integer: `1.5r` is not coloured as
+  one (ER2 rejects it too).
+- Strings and comments are never touched; the expressions inside an
+  f-string are (`f"{x^2}"` shows `^` as power).
+
 ## Develop
 
-Requires Node 20 or later.
+Requires Node 24 (`.nvmrc`; `package.json` asks for 24 or later).
 
 ```sh
 make setup    # npm ci, and Python's grammar for the tests (pinned, sha256)

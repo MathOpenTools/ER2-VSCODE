@@ -6,6 +6,18 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A digit after a dot is not the start of a raw literal: `1.5r` (an error
+  in ER2) is no longer coloured as `5r`. Tests for binary and octal raw
+  literals, `x5r`, and `1E5` (not the constant E).
+
+### Documentation
+
+- README: one Node version (24), the VS Code and Positron versions tested,
+  and what TextMate highlighting cannot know (names used as constants,
+  where `sym` is a keyword, raw literals, f-strings).
+
 ### Added
 
 - ER2 chunks in Quarto and Markdown: the code of a fenced block whose

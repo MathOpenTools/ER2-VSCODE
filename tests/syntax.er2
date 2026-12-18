@@ -14,6 +14,13 @@ k = 5r + 0x1Fr + 1_000r
 #   ^^ constant.numeric.raw.er2
 #        ^^^^^ constant.numeric.raw.er2
 #                ^^^^^^ constant.numeric.raw.er2
+b = 0b101r + 0o17r
+#   ^^^^^^ constant.numeric.raw.er2
+#            ^^^^^ constant.numeric.raw.er2
+q = x5r + 1.5r + 1E5
+#   ^^^ - constant.numeric.raw.er2
+#           ^^ - constant.numeric.raw.er2
+#                 ^ - constant.language.er2
 s = "a^b sym x 5r"
 #     ^ - keyword.operator.arithmetic.power.er2
 #        ^^^ - keyword.other.sym.er2
