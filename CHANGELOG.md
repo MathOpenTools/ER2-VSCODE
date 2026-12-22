@@ -38,7 +38,7 @@ All notable changes are recorded here. The format follows
   licence text in `LICENSES/`; `make lint` and CI run `reuse lint`. File
   headers name MathOpenTools on an `Organization` line, then the author on
   the `Copyright` line.
-- The GitHub organization is now MathOpenTools (was oeistools): links, install
+- The GitHub organization is now MathOpenTools: links, install
   commands and the documentation site (`mathopentools.github.io`) use the new
   name. Old GitHub links redirect; old documentation links do not. The
   Marketplace publisher stays `oeistools`.
