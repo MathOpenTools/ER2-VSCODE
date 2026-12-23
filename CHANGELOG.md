@@ -33,6 +33,8 @@ All notable changes are recorded here. The format follows
 
 ### Changed
 
+- `Makefile` updated from the project template: `make version` prints the
+  version of the package.
 - REUSE 3.3: SPDX headers (MIT, Enrique Pérez Herrero and MathOpenTools)
   in every file that takes comments, `REUSE.toml` for the rest and the
   licence text in `LICENSES/`; `make lint` and CI run `reuse lint`. File

@@ -8,7 +8,8 @@ KIND := vscode
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DEFAULT_GOAL := help
-.PHONY: help setup format lint test check docs build clean release
+.PHONY: help setup format lint test check docs pdf build clean release
+.PHONY: version
 
 # project.mk may set any *_CMD below (empty = "not applicable") and add targets
 -include project.mk
@@ -40,6 +41,7 @@ CLEAN_CMD   ?= rm -rf dist build .pytest_cache .ruff_cache && \
                find . -name __pycache__ -prune -not -path './.venv/*' \
                -exec rm -rf {} +
 VERSION_CMD ?= uv version $(VERSION)
+SHOW_VERSION_CMD ?= sed -n '/^version *= */{s///;s/"//g;p;q}' pyproject.toml
 endif
 ifeq ($(KIND),r)
 R := Rscript -e
@@ -51,10 +53,28 @@ LINT_CMD    ?= $(R) 'l <- lintr::lint_package(); print(l); \
 TEST_CMD    ?= $(R) 'devtools::test(stop_on_failure = TRUE)'
 CHECK_CMD   ?= $(R) 'devtools::check(args = "--as-cran", \
                error_on = "warning")'
-DOCS_CMD    ?= $(R) 'devtools::document()'
+# docs/references.bib is the only bibliography (CON-RLG-001-R006): the
+# vignettes and Rdpack read generated copies, which are not edited by hand.
+DOCS_CMD    ?= bib=docs/references.bib; \
+               if [ -f $$bib ] && [ -d vignettes ]; then \
+                 cp $$bib vignettes/references.bib; fi; \
+               if [ -f $$bib ] && grep -q Rdpack DESCRIPTION; then \
+                 cp $$bib inst/REFERENCES.bib; fi; \
+               $(R) 'devtools::document()'
 BUILD_CMD   ?= $(R) 'devtools::build()'
+# The vignettes and articles as PDF, in pdf/: local copies, out of git
+# and of the package. Installs the package first, so
+# the PDFs show the current code.
+PDF_CMD     ?= $(R) 'devtools::install(quick = TRUE, quiet = TRUE, \
+               upgrade = FALSE)' && \
+               $(R) 'for (f in Sys.glob(c("vignettes/*.Rmd", \
+               "vignettes/articles/*.Rmd"))) rmarkdown::render(f, \
+               rmarkdown::pdf_document(latex_engine = "xelatex"), \
+               output_dir = "pdf", envir = new.env(), quiet = TRUE)' && \
+               rm -f vignettes/*.tex vignettes/articles/*.tex && ls pdf
 CLEAN_CMD   ?= rm -rf *.Rcheck ..Rcheck *.tar.gz
 VERSION_CMD ?= $(R) 'desc::desc_set_version("$(VERSION)")'
+SHOW_VERSION_CMD ?= sed -n 's/^Version: *//p' DESCRIPTION
 endif
 ifeq ($(KIND),quarto)
 # cabecera de los .qmd (QUARTO)
@@ -82,7 +102,7 @@ LINT_CMD    ?= for f in $(filter %.js %.mjs,$(WEB_FILES)); do \
                node --check "$$f"; done && \
                $(if $(WEB_FILES),$(PRETTIER) --check $(WEB_FILES) &&) \
                python3 -c "import json; json.load(open('manifest.json'))"
-TEST_CMD    ?= $(VENDOR_CMD) && node --test tests/
+TEST_CMD    ?= $(VENDOR_CMD) && node --test 'tests/**/*.test.?(c|m)js'
 ZIP         ?= dist/$(notdir $(CURDIR)).zip
 BUILD_CMD   ?= $(VENDOR_CMD) && mkdir -p dist && rm -f $(ZIP) && \
                zip -qr $(ZIP) manifest.json src assets LICENSE && \
@@ -94,6 +114,8 @@ VERSION_CMD ?= python3 -c "import json; p = 'manifest.json'; \
                open(p, 'w').write(json.dumps(d, indent=2, \
                ensure_ascii=False) + chr(10))" && \
                $(PRETTIER) --write manifest.json
+SHOW_VERSION_CMD ?= python3 -c "import json; \
+               print(json.load(open('manifest.json'))['version'])"
 endif
 
 ifeq ($(KIND),vscode)
@@ -112,6 +134,8 @@ TEST_CMD    ?= npx --no-install vscode-tmgrammar-test 'tests/**/*.er2'
 BUILD_CMD   ?= mkdir -p dist && npx --no-install vsce package --out dist/
 CLEAN_CMD   ?= rm -rf dist
 VERSION_CMD ?= npm version $(VERSION) --no-git-tag-version
+SHOW_VERSION_CMD ?= python3 -c "import json; \
+               print(json.load(open('package.json'))['version'])"
 endif
 
 # $(call step,NAME,VAR): run the command in VAR, or say it does not apply
@@ -147,11 +171,24 @@ check: lint test ## lint + test (+ R CMD check --as-cran in R)
 docs: ## Build the documentation
 	$(call step,docs,DOCS_CMD)
 
+pdf: ## The documentation as PDF, kept out of git (R: the vignettes)
+	$(call step,pdf,PDF_CMD)
+
 build: ## Build the package, book or PDF
 	$(call step,build,BUILD_CMD)
 
 clean: ## Remove what can be regenerated
 	$(call step,clean,CLEAN_CMD)
+
+# Prints only the version, for scripts to use: the one in the package's
+# own file (SHOW_VERSION_CMD) or, without one, the last vX.Y.Z tag.
+SHOW_VERSION_CMD ?= :
+version: ## Print the version of the package
+	@v=$$($(SHOW_VERSION_CMD) 2>/dev/null || :); \
+	[ -n "$$v" ] || v=$$(git describe --tags --abbrev=0 \
+		--match 'v[0-9]*' 2>/dev/null || :); \
+	[ -n "$$v" ] || { echo "version: none yet" >&2; exit 1; }; \
+	echo "$${v#v}"
 
 release: ## make release VERSION=x.y.z: check, version, commit and tag
 	@[ -n "$(VERSION)" ] || \
