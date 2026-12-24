@@ -3,7 +3,7 @@
   "displayName": "ER2",
   "description": "Syntax highlighting for ER2, mathematical Python: .er2 files and {er2} chunks in Quarto, with a button to insert them.",
   "version": "0.1.0",
-  "publisher": "oeistools",
+  "publisher": "MathOpenTools",
   "license": "MIT",
   "repository": {
     "type": "git",

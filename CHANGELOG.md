@@ -42,8 +42,11 @@ All notable changes are recorded here. The format follows
   the `Copyright` line.
 - The GitHub organization is now MathOpenTools: links, install
   commands and the documentation site (`mathopentools.github.io`) use the new
-  name. Old GitHub links redirect; old documentation links do not. The
-  Marketplace publisher stays `oeistools`.
+  name. Old GitHub links redirect; old documentation links do not.
+- The publisher is now `MathOpenTools`, so the extension's identifier
+  changes from `oeistools.er2-vscode` to `MathOpenTools.er2-vscode`. VS Code
+  takes them for two extensions: if you installed 0.1.0, remove it first with
+  `code --uninstall-extension oeistools.er2-vscode`.
 
 ### Security
 
